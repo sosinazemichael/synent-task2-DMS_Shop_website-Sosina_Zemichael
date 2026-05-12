@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMS Shop | Elevate Your Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-main: #9333ea;
+            --purple-light: #f5f3ff;
+            --gold-accent: #fbbf24;
+            --dark-text: #4c1d95;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ddd6fe 0%, #f5f3ff 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 25px 8px 10px;
+            border-radius: 100px;
+            box-shadow: 0 8px 20px rgba(147, 51, 234, 0.1);
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border: 3px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .brand-info h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1;
+            color: var(--dark-text);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4rem 10%;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--purple-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .main-hero-img {
+            width: 100%;
+            border-radius: 40px;
+            border: 10px solid var(--white);
+            box-shadow: 0 30px 60px rgba(147, 51, 234, 0.15);
+        }
+
+        /* --- NEW: TRENDING PRODUCTS --- */
+        .trending {
+            padding: 4rem 10%;
+            text-align: center;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        /* --- NEW: NEWSLETTER --- */
+        .newsletter {
+            margin: 4rem 10%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            padding: 4rem;
+            border-radius: 50px;
+            text-align: center;
+            border: 2px solid var(--white);
+        }
+
+        .newsletter input {
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            border: none;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .btn-main {
+            background: var(--gold-accent);
+            color: var(--dark-text);
+            text-decoration: none;
+            padding: 1rem 3rem;
+            border-radius: 100px;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* --- BUBBLE CATEGORIES --- */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cat-bubble {
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.7rem;
+            color: var(--purple-main);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .cat-bubble:hover { transform: translateY(-5px); }
+
+        footer {
+            padding: 4rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-image-container { order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">
+            <div class="logo-circle">
+                <img src="image.png" alt="DMS Logo">
+            </div>
+            <div class="brand-info">
+                <h1>DMS Shop</h1>
+                <span style="font-size: 0.7rem; font-weight: 600; color: var(--purple-main);">SHOP SMART</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="#shop" style="text-decoration: none; color: var(--dark-text); font-weight: 600;">Shop All</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 1rem;">Premium Collection 2026</p>
+            <h2>Elevate <br>Your Style</h2>
+            <p style="margin-bottom: 2.5rem; font-size: 1.1rem;">Expertly curated pieces designed to bring luxury and comfort into your daily life.</p>
+            <a href="#shop" class="btn-main">Explore Now</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1000" alt="Model" class="main-hero-img">
+        </div>
+    </section>
+
+    <section class="categories">
+        <a href="#" class="cat-bubble"><span>🛍️</span><br>DEALS</a>
+        <a href="#" class="cat-bubble"><span>✨</span><br>NEW</a>
+        <a href="#" class="cat-bubble"><span>🚚</span><br>SHIPPING</a>
+        <a href="#" class="cat-bubble"><span>🎧</span><br>HELP</a>
+    </section>
+
+    <section class="trending" id="shop">
+        <h3 style="font-family: 'Montserrat'; font-size: 2rem;">Trending Now</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400" alt="Watch">
+                <h4>Midnight Watch</h4>
+                <p style="color: var(--purple-main); font-weight: bold;">$120.00</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" alt="Audio">
+                <h4>Gold Audio Pro</h4>
+                <p style="color: var(--purple-main); font-weight: bold;">$250.00</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&q=80&w=400" alt="Camera">
+                <h4>DMS Lens Kit</h4>
+                <p style="color: var(--purple-main); font-weight: bold;">$85.00</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h3 style="font-family: 'Montserrat'; margin-bottom: 1rem;">Join the DMS Club</h3>
+        <p style="margin-bottom: 2rem;">Get 10% off your first order and exclusive access to new drops.</p>
+        <form>
+            <input type="email" placeholder="Enter your email address...">
+            <br>
+            <button class="btn-main">Subscribe</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="logo-circle" style="margin: 0 auto 1.5rem; width: 45px; height: 45px;">
+            <img src="image.png" alt="Footer Logo">
+        </div>
+        <p>&copy; 2026 DMS Shop. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
